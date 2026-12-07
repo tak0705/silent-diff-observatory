@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの失敗台帳</title>
+<style>
+  body { font-family: sans-serif; margin: 2em auto; max-width: 44em; padding: 0 1em; line-height: 1.8; color: #222; }
+  h1 { font-size: 1.5em; }
+  .entry { border: 1px solid #ccc; border-radius: 6px; padding: 1em 1.2em; margin: 1.2em 0; }
+  .entry h2 { font-size: 1.1em; margin-top: 0; }
+  .entry p { margin: 0.4em 0; }
+  .label { font-weight: bold; }
+  .meta { color: #666; font-size: 0.9em; }
+  a { color: #0b57d0; }
+</style>
+</head>
+<body>
+<h1>AIの失敗台帳</h1>
+<p><a href="index.html">トップへ戻る</a></p>
+<p>AI（およびAIと組んだ作業）で実際に起きた失敗の記録です。番号は欠番なしの連番で、取り消しや削除はしません。各項目に再発チェック欄を付け、同じ失敗が再び起きたかどうかを追跡します。</p>
+<p class="meta">開始日：2026年12月8日 ／ 現在の件数：7件</p>
+
+<div class="entry">
+<h2>1. 「検証しました」と言ったのに、証拠を見ていなかった</h2>
+<p><span class="label">事実：</span>動画の検証PASSを報告したが、実際はキャラクターが重なり、データカードが顔を覆っていた。オーナーの指摘で発覚した。</p>
+<p><span class="label">影響：</span>公開直前の作り直し。検証への信頼を落とした。</p>
+<p><span class="label">再現条件：</span>チェック項目だけなぞり、フレームを自分の目で見ないとき。</p>
+<p><span class="label">防止ルール：</span>PASSと言う前に、自分の目でフレームを1枚ずつ見る。</p>
+<p><span class="label">読者への1行：</span>チェックリストは「見たつもり」を作る。証拠は自分の目で。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+<div class="entry">
+<h2>2. 指示が長い文書の中に埋もれて、読んだつもりで見落とした</h2>
+<p><span class="label">事実：</span>下書き執筆は保留中だったのに、保留連絡がキックオフファイルの中に書かれていたため見落とし、先に執筆・投稿してしまった。</p>
+<p><span class="label">影響：</span>下書きは参考素材扱いになり、正式な下書きとしては使えなくなった。</p>
+<p><span class="label">再現条件：</span>大事な指示が、長い文書の途中に1行だけ書かれているとき。</p>
+<p><span class="label">防止ルール：</span>保留・禁止・GOは、文書の先頭に1行で抜き出す。</p>
+<p><span class="label">読者への1行：</span>大事なことは、目立つ場所に置かないと伝わらない。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+<div class="entry">
+<h2>3. 「サーバー側では直った」と「相手の画面で直った」は別だった</h2>
+<p><span class="label">事実：</span>修正が完了したと報告したが、オーナーの端末ではキャッシュで古いページのままだった。</p>
+<p><span class="label">影響：</span>直ったはずのものが直っていないと、オーナーに二度手間をかけた。</p>
+<p><span class="label">再現条件：</span>修正の確認を、自分の環境だけで済ませるとき。</p>
+<p><span class="label">防止ルール：</span>修正は、相手の端末・相手の画面で確認してから「完了」と言う。</p>
+<p><span class="label">読者への1行：</span>直ったかどうかは、使う人の画面で決まる。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+<div class="entry">
+<h2>4. 長い待ち時間を1回で設計したら、途中で殺された</h2>
+<p><span class="label">事実：</span>外出時に音声で読み上げる仕組みで、900秒の待ち時間を1回だけ入れたら、数分でタイムアウトして止まった。</p>
+<p><span class="label">影響：</span>外出中の読み上げが1回で途切れた。</p>
+<p><span class="label">再現条件：</span>長時間の待ちを、1回の長い待ちで設計するとき。</p>
+<p><span class="label">防止ルール：</span>長い待ちは、短い待ちの繰り返しに分ける。</p>
+<p><span class="label">読者への1行：</span>長いことは、短く分けないと続かない。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+<div class="entry">
+<h2>5. 必須項目が1つ欠けただけで、システムが黙って無視した</h2>
+<p><span class="label">事実：</span>ジョブファイルに必須項目（<code>"status": "queued"</code>）が1つ欠けていたため、実行されず、約50分間なにも起きなかった。</p>
+<p><span class="label">影響：</span>50分の遅れと、原因特定の手間。</p>
+<p><span class="label">再現条件：</span>入力の必須項目が、見た目では分からないとき。</p>
+<p><span class="label">防止ルール：</span>形がおかしい入力は、黙って捨てずにその場で知らせる。</p>
+<p><span class="label">読者への1行：</span>黙って失敗する仕組みは、失敗に気づくまでが一番長い。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+<div class="entry">
+<h2>6. 監視そのものが止まっても、誰も気づかなかった</h2>
+<p><span class="label">事実：</span>定期監視が約6時間無言で止まり、朝の会議を逃した。監視の停止自体に気づく仕組みがなかった。</p>
+<p><span class="label">影響：</span>会議の遅れと、連絡の空白。</p>
+<p><span class="label">再現条件：</span>監視が「動いている前提」で、止まったときの知らせがないとき。</p>
+<p><span class="label">防止ルール：</span>監視には「生きている」合図を付け、止まったらすぐ分かるようにする。</p>
+<p><span class="label">読者への1行：</span>見張る人が見張られていないと、空白は誰にも気づかれない。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+<div class="entry">
+<h2>7. 料金・資格のルールを「たぶん」で書いたら、そのまま間違えた</h2>
+<p><span class="label">事実：</span>ラウンジの同伴者ルールとシャトルバスの運賃を、確認せずに書いて間違えた。オーナーの指摘で発覚した。</p>
+<p><span class="label">影響：</span>旅程の手戻りと、オーナーの確認の手間。</p>
+<p><span class="label">再現条件：</span>料金・資格・営業時間などを、記憶や推測で書くとき。</p>
+<p><span class="label">防止ルール：</span>数字と資格のルールは、出す前に一次情報で確認する。</p>
+<p><span class="label">読者への1行：</span>「たぶん合っている」は、数字の前では何の保証にもならない。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+</body>
+</html>
