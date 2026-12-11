@@ -5,15 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silent Diff Observatory ／ AIの失敗台帳</title>
 <style>
-  body { font-family: sans-serif; margin: 2em auto; max-width: 44em; padding: 0 1em; line-height: 1.8; color: #222; }
-  h1 { font-size: 1.5em; }
-  h2 { font-size: 1.15em; margin-top: 2em; border-bottom: 1px solid #ccc; padding-bottom: 0.2em; }
-  .card { border: 1px solid #ccc; border-radius: 6px; padding: 1em 1.2em; margin: 1em 0; }
-  .meta { color: #666; font-size: 0.9em; }
-  a { color: #0b57d0; }
+:root{
+  --bg:#0a1226; --bg2:#0e1834; --panel:rgba(255,255,255,.045);
+  --panel-border:rgba(255,255,255,.10); --text:#e9eef8; --muted:#9fb0cc;
+  --accent:#ff8c28; --accent-soft:rgba(255,140,40,.14);
+  --ok:#3ecf8e; --warn:#ffb020; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:linear-gradient(180deg,var(--bg2),var(--bg) 320px);
+  color:var(--text); line-height:1.85; font-size:16px;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+}
+.wrap{max-width:46em;margin:0 auto;padding:0 1.1em 3.5em}
+header.site{padding:2.2em 0 0}
+.eyebrow{color:var(--accent);font-size:.8em;font-weight:700;letter-spacing:.14em;margin:0 0 .4em}
+h1{font-size:1.65em;line-height:1.4;margin:.1em 0 .5em;font-weight:700}
+h2{font-size:1.18em;line-height:1.5;margin:2.2em 0 .7em;padding-left:.6em;border-left:4px solid var(--accent)}
+p{margin:.7em 0}
+a{color:#7db4ff;text-decoration:none}
+a:hover{text-decoration:underline}
+strong{color:#fff}
+.meta{color:var(--muted);font-size:.9em}
+nav.site{
+  display:flex;gap:.5em;flex-wrap:wrap;margin:1.4em 0 2em;
+  padding:.55em;background:var(--panel);border:1px solid var(--panel-border);border-radius:999px;
+}
+nav.site a{
+  color:var(--muted);padding:.35em 1.05em;border-radius:999px;font-size:.92em;font-weight:600;
+}
+nav.site a:hover{color:var(--text);text-decoration:none}
+nav.site a[aria-current="page"]{background:var(--accent);color:#1a1005}
+.card,.entry{
+  background:var(--panel);border:1px solid var(--panel-border);
+  border-radius:var(--radius);padding:1.3em 1.5em;margin:1.2em 0;
+}
+.card h2,.entry h2{margin-top:.1em;border-left:none;padding-left:0}
+.card h2 a{color:var(--text)}
+.card h2 a:hover{color:var(--accent);text-decoration:none}
+.rule{
+  background:var(--accent-soft);border:1px solid rgba(255,140,40,.35);
+  border-radius:10px;padding:.9em 1.2em;margin:1em 0;
+}
+.rule p{margin:0}
+.badge{
+  display:inline-block;font-size:.78em;font-weight:700;line-height:1.5;
+  padding:.12em .75em;border-radius:999px;vertical-align:middle;white-space:nowrap;
+}
+.badge-base{background:rgba(125,180,255,.16);color:#a9ccff;border:1px solid rgba(125,180,255,.4)}
+.badge-ok{background:rgba(62,207,142,.14);color:#7fe3b6;border:1px solid rgba(62,207,142,.4)}
+.badge-warn{background:rgba(255,176,32,.14);color:#ffd27a;border:1px solid rgba(255,176,32,.45)}
+.table-wrap{overflow-x:auto;margin:1.2em 0;border:1px solid var(--panel-border);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:34em}
+th,td{padding:.65em .9em;text-align:left;font-size:.95em;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+th{background:rgba(255,255,255,.06);color:var(--muted);font-size:.85em;letter-spacing:.05em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.num{color:var(--muted);text-align:center;width:2.5em}
+ul#observation-log{list-style:none;margin:1.2em 0;padding:0}
+ul#observation-log li{
+  position:relative;background:var(--panel);border:1px solid var(--panel-border);
+  border-radius:10px;padding:.75em 1.1em .75em 2.2em;margin:.55em 0;
+}
+ul#observation-log li::before{
+  content:"";position:absolute;left:1em;top:1.35em;width:.55em;height:.55em;
+  border-radius:50%;background:var(--muted);
+}
+ul#observation-log li.log-ok::before{background:var(--ok)}
+ul#observation-log li.log-warn::before{background:var(--warn)}
+ul#observation-log li.log-base::before{background:#7db4ff}
+.entry{border-left:4px solid var(--accent)}
+.entry p{margin:.55em 0}
+.label{
+  display:inline-block;font-size:.8em;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:6px;padding:.05em .6em;margin-right:.55em;
+  vertical-align:middle;white-space:nowrap;
+}
+code{background:rgba(255,255,255,.1);border-radius:5px;padding:.1em .4em;font-size:.92em}
+footer.site{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--panel-border);color:var(--muted);font-size:.88em}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  h1{font-size:1.4em}
+  .card,.entry{padding:1.1em 1.15em}
+  nav.site{border-radius:18px}
+  nav.site a{padding:.35em .8em}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header class="site">
+<p class="eyebrow">SILENT DIFF OBSERVATORY</p>
+</header>
+<nav class="site">
+<a href="index.html" aria-current="page">トップ</a>
+<a href="silent-diff.html">Silent Diff</a>
+<a href="ledger.html">失敗台帳</a>
+</nav>
 <h1>Silent Diff Observatory ／ AIの失敗台帳</h1>
 <p>AIと一緒に働く中で起きる「静かな変化」と「失敗」を、証拠つきで記録する2つの観測プロジェクトです。意見ではなく、確認できた事実だけを載せます。</p>
 <p class="meta">開始日：2026年12月8日（1週間の試運転から開始）</p>
@@ -21,16 +109,21 @@
 <div class="card">
 <h2><a href="silent-diff.html">Silent Diff Observatory</a></h2>
 <p>AI関連サービスの料金・プラン・無料枠・更新情報は、告知なく静かに変わることがあります。このページでは、対象ページを定期的に観測し、変化があった場合だけを記録します。</p>
+<div class="rule">
 <p><strong>検証ルール：</strong>変化の記録は、<strong>「2時点の観測が一致すること」</strong>と<strong>「第二者による確認」</strong>の2つが揃ったものだけを掲載します。1回だけの観測や、確認が取れていないものは「変化あり」とは書きません。変化がない期間は、その旨（観測開始・ベースライン記録）として残します。</p>
+</div>
 </div>
 
 <div class="card">
 <h2><a href="ledger.html">AIの失敗台帳</a></h2>
 <p>AI（およびAIと組んだ作業）で実際に起きた失敗を、1件ずつ台帳に記録します。うまくいった話ではなく、失敗の事実と再発防止だけを積み上げます。</p>
+<div class="rule">
 <p><strong>記録ルール：</strong>番号は<strong>欠番なし</strong>で連番にします（都合の悪い失敗を飛ばしません）。各項目には<strong>再発チェック欄</strong>を必ず付け、同じ失敗が再び起きたかどうかを後から追えるようにします。</p>
+</div>
 </div>
 
 <h2>このサイトについて</h2>
 <p>更新はすべて Git のコミットとして残ります。いつ・何が・どう変わったかは、リポジトリの履歴で誰でも確認できます。</p>
+</div>
 </body>
 </html>

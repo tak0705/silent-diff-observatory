@@ -5,42 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silent Diff Observatory — 観測対象とベースライン記録</title>
 <style>
-  body { font-family: sans-serif; margin: 2em auto; max-width: 44em; padding: 0 1em; line-height: 1.8; color: #222; }
-  h1 { font-size: 1.5em; }
-  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
-  th, td { border: 1px solid #ccc; padding: 0.4em 0.6em; text-align: left; font-size: 0.95em; }
-  th { background: #f4f4f4; }
-  .meta { color: #666; font-size: 0.9em; }
-  a { color: #0b57d0; }
+:root{
+  --bg:#0a1226; --bg2:#0e1834; --panel:rgba(255,255,255,.045);
+  --panel-border:rgba(255,255,255,.10); --text:#e9eef8; --muted:#9fb0cc;
+  --accent:#ff8c28; --accent-soft:rgba(255,140,40,.14);
+  --ok:#3ecf8e; --warn:#ffb020; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:linear-gradient(180deg,var(--bg2),var(--bg) 320px);
+  color:var(--text); line-height:1.85; font-size:16px;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+}
+.wrap{max-width:46em;margin:0 auto;padding:0 1.1em 3.5em}
+header.site{padding:2.2em 0 0}
+.eyebrow{color:var(--accent);font-size:.8em;font-weight:700;letter-spacing:.14em;margin:0 0 .4em}
+h1{font-size:1.65em;line-height:1.4;margin:.1em 0 .5em;font-weight:700}
+h2{font-size:1.18em;line-height:1.5;margin:2.2em 0 .7em;padding-left:.6em;border-left:4px solid var(--accent)}
+p{margin:.7em 0}
+a{color:#7db4ff;text-decoration:none}
+a:hover{text-decoration:underline}
+strong{color:#fff}
+.meta{color:var(--muted);font-size:.9em}
+nav.site{
+  display:flex;gap:.5em;flex-wrap:wrap;margin:1.4em 0 2em;
+  padding:.55em;background:var(--panel);border:1px solid var(--panel-border);border-radius:999px;
+}
+nav.site a{
+  color:var(--muted);padding:.35em 1.05em;border-radius:999px;font-size:.92em;font-weight:600;
+}
+nav.site a:hover{color:var(--text);text-decoration:none}
+nav.site a[aria-current="page"]{background:var(--accent);color:#1a1005}
+.card,.entry{
+  background:var(--panel);border:1px solid var(--panel-border);
+  border-radius:var(--radius);padding:1.3em 1.5em;margin:1.2em 0;
+}
+.card h2,.entry h2{margin-top:.1em;border-left:none;padding-left:0}
+.card h2 a{color:var(--text)}
+.card h2 a:hover{color:var(--accent);text-decoration:none}
+.rule{
+  background:var(--accent-soft);border:1px solid rgba(255,140,40,.35);
+  border-radius:10px;padding:.9em 1.2em;margin:1em 0;
+}
+.rule p{margin:0}
+.badge{
+  display:inline-block;font-size:.78em;font-weight:700;line-height:1.5;
+  padding:.12em .75em;border-radius:999px;vertical-align:middle;white-space:nowrap;
+}
+.badge-base{background:rgba(125,180,255,.16);color:#a9ccff;border:1px solid rgba(125,180,255,.4)}
+.badge-ok{background:rgba(62,207,142,.14);color:#7fe3b6;border:1px solid rgba(62,207,142,.4)}
+.badge-warn{background:rgba(255,176,32,.14);color:#ffd27a;border:1px solid rgba(255,176,32,.45)}
+.table-wrap{overflow-x:auto;margin:1.2em 0;border:1px solid var(--panel-border);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:34em}
+th,td{padding:.65em .9em;text-align:left;font-size:.95em;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+th{background:rgba(255,255,255,.06);color:var(--muted);font-size:.85em;letter-spacing:.05em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.num{color:var(--muted);text-align:center;width:2.5em}
+ul#observation-log{list-style:none;margin:1.2em 0;padding:0}
+ul#observation-log li{
+  position:relative;background:var(--panel);border:1px solid var(--panel-border);
+  border-radius:10px;padding:.75em 1.1em .75em 2.2em;margin:.55em 0;
+}
+ul#observation-log li::before{
+  content:"";position:absolute;left:1em;top:1.35em;width:.55em;height:.55em;
+  border-radius:50%;background:var(--muted);
+}
+ul#observation-log li.log-ok::before{background:var(--ok)}
+ul#observation-log li.log-warn::before{background:var(--warn)}
+ul#observation-log li.log-base::before{background:#7db4ff}
+.entry{border-left:4px solid var(--accent)}
+.entry p{margin:.55em 0}
+.label{
+  display:inline-block;font-size:.8em;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:6px;padding:.05em .6em;margin-right:.55em;
+  vertical-align:middle;white-space:nowrap;
+}
+code{background:rgba(255,255,255,.1);border-radius:5px;padding:.1em .4em;font-size:.92em}
+footer.site{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--panel-border);color:var(--muted);font-size:.88em}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  h1{font-size:1.4em}
+  .card,.entry{padding:1.1em 1.15em}
+  nav.site{border-radius:18px}
+  nav.site a{padding:.35em .8em}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header class="site">
+<p class="eyebrow">SILENT DIFF OBSERVATORY</p>
+</header>
+<nav class="site">
+<a href="index.html">トップ</a>
+<a href="silent-diff.html" aria-current="page">Silent Diff</a>
+<a href="ledger.html">失敗台帳</a>
+</nav>
 <h1>Silent Diff Observatory</h1>
-<p><a href="index.html">トップへ戻る</a></p>
 <p>観測開始の記録です。下記の8件は、初回観測として<strong>ベースライン（基準点）を記録した段階</strong>であり、<strong>変化があったことを示すものではありません</strong>。今後の観測で「2時点の観測一致＋第二者確認」が揃った場合にだけ、変化として記録します。</p>
 <p class="meta">観測開始日：2026年12月8日</p>
 
+<div class="table-wrap">
 <table>
+<thead>
 <tr><th>#</th><th>対象</th><th>見る場所</th><th>状態</th></tr>
-<tr><td>1</td><td><a href="https://openai.com/api/pricing">OpenAI API料金</a></td><td>モデル別料金表</td><td>観測開始（ベースライン記録）</td></tr>
-<tr><td>2</td><td><a href="https://anthropic.com/pricing">Anthropic Claude料金</a></td><td>モデル別料金表</td><td>観測開始（ベースライン記録）</td></tr>
-<tr><td>3</td><td><a href="https://ai.google.dev/pricing">Gemini API料金</a></td><td>モデル別料金・無料枠</td><td>観測開始（ベースライン記録）</td></tr>
-<tr><td>4</td><td><a href="https://openai.com/chatgpt/pricing">ChatGPTプラン</a></td><td>プラン・料金</td><td>観測開始（ベースライン記録）</td></tr>
-<tr><td>5</td><td><a href="https://cloud.google.com/pricing">Google Cloud料金</a></td><td>主要サービス料金</td><td>観測開始（ベースライン記録）</td></tr>
-<tr><td>6</td><td><a href="https://aws.amazon.com/pricing">AWS料金</a></td><td>主要サービス料金</td><td>観測開始（ベースライン記録）</td></tr>
-<tr><td>7</td><td><a href="https://azure.microsoft.com/pricing">Azure料金</a></td><td>主要サービス料金</td><td>観測開始（ベースライン記録）</td></tr>
-<tr><td>8</td><td><a href="https://github.com/pricing">GitHub料金</a></td><td>プラン・無料枠</td><td>観測開始（ベースライン記録）</td></tr>
+</thead>
+<tbody>
+<tr><td class="num">1</td><td><a href="https://openai.com/api/pricing">OpenAI API料金</a></td><td>モデル別料金表</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+<tr><td class="num">2</td><td><a href="https://anthropic.com/pricing">Anthropic Claude料金</a></td><td>モデル別料金表</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+<tr><td class="num">3</td><td><a href="https://ai.google.dev/pricing">Gemini API料金</a></td><td>モデル別料金・無料枠</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+<tr><td class="num">4</td><td><a href="https://openai.com/chatgpt/pricing">ChatGPTプラン</a></td><td>プラン・料金</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+<tr><td class="num">5</td><td><a href="https://cloud.google.com/pricing">Google Cloud料金</a></td><td>主要サービス料金</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+<tr><td class="num">6</td><td><a href="https://aws.amazon.com/pricing">AWS料金</a></td><td>主要サービス料金</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+<tr><td class="num">7</td><td><a href="https://azure.microsoft.com/pricing">Azure料金</a></td><td>主要サービス料金</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+<tr><td class="num">8</td><td><a href="https://github.com/pricing">GitHub料金</a></td><td>プラン・無料枠</td><td><span class="badge badge-base">観測開始（ベースライン記録）</span></td></tr>
+</tbody>
 </table>
+</div>
 
 <h2>観測ログ</h2>
 <p>毎日の観測結果をここに追記します。変化がない日は「変化なし」とだけ記録します。</p>
 <ul id="observation-log">
-<li>2026-12-08：ベースライン記録（初回観測、8件すべて取得）</li>
-<li>2026-12-09：変化なし（観測実施、8件すべて取得・ベースラインと一致）</li>
-<li>2026-12-10：変化なし（観測実施、8件すべて取得・前日と一致）</li>
-<li>2026-12-11：確認中の候補あり（観測実施、8件すべて取得。1件は第二者確認待ち）</li>
+<li class="log-base">2026-12-08：ベースライン記録（初回観測、8件すべて取得）</li>
+<li class="log-ok">2026-12-09：変化なし（観測実施、8件すべて取得・ベースラインと一致）</li>
+<li class="log-ok">2026-12-10：変化なし（観測実施、8件すべて取得・前日と一致）</li>
+<li class="log-warn">2026-12-11：確認中の候補あり（観測実施、8件すべて取得。1件は第二者確認待ち）</li>
 </ul>
 
+<div class="rule">
 <p class="meta">検証ルール：変化の記録は「2時点の観測一致」と「第二者確認」が揃ったものだけを掲載します。</p>
+</div>
+</div>
 </body>
 </html>
