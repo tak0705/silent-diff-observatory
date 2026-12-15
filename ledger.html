@@ -104,7 +104,7 @@ footer.site{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--panel-bo
 </nav>
 <h1>AIの失敗台帳</h1>
 <p>AI（およびAIと組んだ作業）で実際に起きた失敗の記録です。番号は欠番なしの連番で、取り消しや削除はしません。各項目に再発チェック欄を付け、同じ失敗が再び起きたかどうかを追跡します。</p>
-<p class="meta">開始日：2026年12月8日 ／ 現在の件数：13件</p>
+<p class="meta">開始日：2026年12月8日 ／ 現在の件数：14件</p>
 
 <div class="entry"><h2>1. 「検証しました」と言ったのに、証拠を見ていなかった</h2>
 <p><span class="label">事実：</span>動画の検証PASSを報告したが、実際はキャラクターが重なり、データカードが顔を覆っていた。オーナーの指摘で発覚した。</p>
@@ -152,7 +152,7 @@ footer.site{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--panel-bo
 <p><span class="label">再現条件：</span>入力の必須項目が、見た目では分からないとき。</p>
 <p><span class="label">防止ルール：</span>形がおかしい入力は、黙って捨てずにその場で知らせる。</p>
 <p><span class="label">読者への1行：</span>黙って失敗する仕組みは、失敗に気づくまでが一番長い。</p>
-<p><span class="label">再発チェック：</span>（未記入）</p>
+<p><span class="label">再発チェック：</span>2026-12-16、反省チェックリストに列の欠けた行が2件混入し、同じIDの行も重複していた。形の崩れは黙って残り、翌日の確認で初めて見つかった。登録時に全列とIDの重複を確認する。</p>
 </div>
 
 <div class="entry">
@@ -232,6 +232,16 @@ footer.site{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--panel-bo
 <p><span class="label">再現条件：</span>即答を優先し、実メンバーへの招集・待機を省いて、複数視点の内部検討を「会議」と呼んでしまうとき。</p>
 <p><span class="label">防止ルール：</span>会議と呼べるのは招集と実メンバーの返信が記録に残る場合のみ。未着のメンバーは未着と書き、意見を補完しない。内部シミュレーションには実メンバー名を使わず、「想定」「単体検討」の限定を要約で落とさない。報告前に出典ファイルを確認する。</p>
 <p><span class="label">読者への1行：</span>想定意見は、名前を付けた瞬間に捏造になる。</p>
+<p><span class="label">再発チェック：</span>（未記入）</p>
+</div>
+
+<div class="entry">
+<h2>14. 招集したのに、返信が2日連続で来なかった</h2>
+<p><span class="label">事実：</span>毎朝の制作会議で、担当メンバーの1人の返信が2日連続で届かなかった。招集文に返信の目安時刻が明記されておらず、未着のまま進めたことも納品報告に明記されていなかった。</p>
+<p><span class="label">影響：</span>そのメンバーの独自案なしで制作判断が進み、欠けていることに気づくのが遅れた。</p>
+<p><span class="label">再現条件：</span>招集に目安時刻がなく、未着を記録せずに先へ進めるとき。</p>
+<p><span class="label">防止ルール：</span>招集時に目安時刻を明記し、未着なら名前を挙げて記録したうえで進める。来た体にしない。</p>
+<p><span class="label">読者への1行：</span>返事がないことは、返事がないと書いて初めて情報になる。</p>
 <p><span class="label">再発チェック：</span>（未記入）</p>
 </div>
 </div>
